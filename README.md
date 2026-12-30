@@ -4,7 +4,7 @@ NestJS 12 API for the Premium Ecommerce storefront. GET /api/v1/products reads p
 
 ## Run locally
 
-Use Node.js 24.9 or newer in the 24.x series and npm 11. Run these commands from the directory containing this README.
+Use Node.js 24.15 or newer in the 24.x series and npm 11. Run these commands from the directory containing this README.
 
 ```sh
 npm ci
@@ -21,6 +21,10 @@ curl -i http://localhost:3000/
 Expect HTTP 200 and `Hello World!`. Startup requires the migrated DEV database. The development server restarts when source files change.
 
 To change the port in PowerShell, set `$env:PORT = '3001'` before starting Nest. The application reads `PORT` from the process environment and defaults to 3000.
+
+## API documentation
+
+Open [Swagger UI](http://localhost:3000/api/docs) and expand Products to try GET /api/v1/products. The [OpenAPI JSON](http://localhost:3000/api/docs-json) describes the response schema. Set NODE_ENV=production to disable both routes.
 
 ## Develop and verify
 
