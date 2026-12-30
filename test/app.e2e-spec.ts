@@ -1,3 +1,5 @@
+import { ConfigService } from '@nestjs/config';
+import { DataSource } from 'typeorm';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
@@ -10,7 +12,12 @@ describe('AppController (e2e)', () => {
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(ConfigService)
+      .useValue({ get: () => undefined, getOrThrow: () => 'unused' })
+      .overrideProvider(DataSource)
+      .useValue({ query: async () => [] })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     await app.init();
@@ -22,6 +29,9 @@ describe('AppController (e2e)', () => {
       .expect(200)
       .expect('Hello World!');
   });
+
+  it('returns an empty catalog', () =>
+    request(app.getHttpServer()).get('/api/v1/products').expect(200, []));
 
   afterEach(async () => {
     await app.close();
