@@ -5,6 +5,14 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
-  await app.listen(process.env.PORT ?? 3000);
+  app.enableCors({
+    origin: [
+      'http://localhost:4200',
+      'http://localhost:4000',
+      'http://127.0.0.1:4200',
+      'http://127.0.0.1:4000',
+    ],
+  });
+  await app.listen(Number(process.env.PORT ?? 3000), 'localhost');
 }
 void bootstrap();
