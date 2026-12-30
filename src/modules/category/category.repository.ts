@@ -1,25 +1,24 @@
-import { Controller, Get } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 
-interface CatalogItem {
+export interface CatalogRow {
   slug: string;
   name: string;
   brand: string;
   price: string;
-  available: boolean;
+  stock: number;
   color: string | null;
   swatch: string | null;
 }
 
-@Controller('api/v1/products')
-export class CatalogController {
+@Injectable()
+export class CategoryRepository {
   constructor(private readonly db: DataSource) {}
 
-  @Get()
-  list(): Promise<CatalogItem[]> {
-    return this.db.query<CatalogItem[]>(`
+  list(): Promise<CatalogRow[]> {
+    return this.db.query<CatalogRow[]>(`
       SELECT p.slug, p.name, b.name AS brand, v.price::text AS price,
-             v.stock > 0 AS available, color.label AS color, color.swatch_hex AS swatch
+             v.stock, color.label AS color, color.swatch_hex AS swatch
       FROM app.products p
       JOIN app.brands b ON b.id = p.brand_id
       JOIN LATERAL (
