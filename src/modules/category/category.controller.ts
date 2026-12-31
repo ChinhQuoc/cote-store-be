@@ -1,12 +1,16 @@
 import { Controller, Get } from '@nestjs/common';
+import { ApiTags, ApiOkResponse, ApiOperation } from '@nestjs/swagger';
 import { CategoryService } from './category.service';
+import { CategoryDto } from './category.dto';
 
-@Controller('api/v1/products')
+@ApiTags('Categories')
+@Controller('api/v1/categories')
 export class CategoryController {
-  constructor(private readonly categoryService: CategoryService) {}
-
+  constructor(private readonly service: CategoryService) {}
   @Get()
-  list() {
-    return this.categoryService.listProducts();
+  @ApiOperation({ summary: 'List categories with published products' })
+  @ApiOkResponse({ type: CategoryDto, isArray: true })
+  list(): Promise<CategoryDto[]> {
+    return this.service.listCategories();
   }
 }
