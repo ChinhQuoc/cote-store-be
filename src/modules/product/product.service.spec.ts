@@ -1,3 +1,4 @@
+import { ImageStore } from '../image/image.store';
 import { DataSource } from 'typeorm';
 import { ProductService } from './product.service';
 
@@ -10,6 +11,7 @@ describe('ProductService', () => {
       name: 'Coat',
       brand: 'Vale',
       price: '120.00',
+      compareAt: '155.00',
       color: null,
       swatch: null,
     };
@@ -20,10 +22,10 @@ describe('ProductService', () => {
     ]);
 
     await expect(
-      new ProductService(db.manager).listProducts(),
+      new ProductService(db.manager, new ImageStore()).listProducts(),
     ).resolves.toEqual([
-      { ...product, available: true },
-      { ...product, slug: 'shirt', available: false },
+      { ...product, image: null, available: true },
+      { ...product, slug: 'shirt', image: null, available: false },
     ]);
   });
 });
